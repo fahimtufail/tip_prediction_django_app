@@ -1,0 +1,70 @@
+{% extends 'ml_app/base.html' %}
+
+{% block title %}Predict Tip - Tip Predictor{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="prediction-card">
+                <h1 class="text-center mb-4">Restaurant Tip Predictor</h1>
+                <p class="text-center text-muted mb-4">Enter your meal details below to get an estimated tip amount</p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        {% for field in form %}
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">{{ field.label }}</label>
+                                {{ field }}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-primary px-4 py-2">
+                            Predict Tip
+                        </button>
+                    </div>
+                </form>
+
+                {% if prediction is not None %}
+                <div class="result-box mt-4">
+                    <h4 class="mb-0">Predicted Tip Amount</h4>
+                    <p class="display-4 text-primary mb-0">${{ prediction }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .prediction-card {
+        background-color: #fff;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        margin-top: 2rem;
+        padding: 2rem;
+    }
+    .result-box {
+        background-color: #e9ecef;
+        padding: 1rem;
+        border-radius: 10px;
+        text-align: center;
+        margin-top: 1rem;
+    }
+    .btn-primary {
+        background-color: #2c3e50;
+        border-color: #2c3e50;
+    }
+    .btn-primary:hover {
+        background-color: #34495e;
+        border-color: #34495e;
+    }
+</style>
+{% endblock %}
